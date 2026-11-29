@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#0c0a11">
+<title>Ghost</title>
+<style>
+:root{--bg:#0c0a11;--panel:#171320;--panel2:#211a2e;--purple:#9b6cff;--muted:#aaa2b8;--white:#f8f5ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
+header{padding:22px 18px 14px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:27px;font-weight:800;letter-spacing:1px}.logo span{color:var(--purple)}
+.sub{color:var(--muted);font-size:12px;margin-top:4px}
+.action{border:0;border-radius:50%;width:42px;height:42px;background:var(--panel2);color:var(--purple);font-size:20px}
+.search{margin:8px 16px 16px;padding:13px 15px;border-radius:15px;background:var(--panel);color:var(--muted);display:flex;gap:9px}
+.section{padding:0 18px 10px;font-weight:700}
+.chat{display:flex;align-items:center;gap:12px;padding:13px 17px;border-bottom:1px solid #211b2b;cursor:pointer}
+.avatar{width:49px;height:49px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#6843a5,#b18aff);font-weight:bold;font-size:19px}
+.info{flex:1;min-width:0}.name{font-weight:700;margin-bottom:6px}.last{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.time{font-size:11px;color:var(--muted)}.badge{background:var(--purple);color:#130d1c;border-radius:20px;padding:3px 7px;font-size:11px;margin-top:5px;display:inline-block}
+nav{position:fixed;bottom:0;left:0;right:0;background:#14101c;border-top:1px solid #292133;display:flex;justify-content:space-around;padding:12px 4px 18px}
+nav button{background:none;border:0;color:var(--muted);font-size:12px}nav button.active{color:var(--purple)}
+#chatView{display:none;padding:0 16px} .back{color:var(--purple);padding:10px 0;cursor:pointer}
+.bubble{padding:12px 14px;border-radius:17px;margin:10px 0;max-width:82%;background:var(--panel2);line-height:1.4}
+.mine{background:#6542a0;margin-left:auto}.compose{position:fixed;bottom:20px;left:14px;right:14px;display:flex;gap:8px}
+.compose input{flex:1;background:var(--panel);border:1px solid #352a45;border-radius:22px;padding:13px;color:white;outline:none}
+.compose button{background:var(--purple);border:0;border-radius:50%;width:45px;color:#160e20;font-size:18px}
+#messages{padding-bottom:75px}
+</style>
+</head>
+<body>
+<div id="home">
+<header><div><div class="logo">👻 <span>GHOST</span></div><div class="sub">ТВОИ ЛИЧНЫЕ ЧАТЫ</div></div><button class="action" onclick="alert('Настройки появятся в следующей версии')">⚙</button></header>
+<div class="search">⌕ <span>Поиск по чатам</span></div>
+<div class="section">Сообщения</div>
+<div id="chatList"></div>
+<nav><button class="active" onclick="tab(this,'Чаты')">◉<br>Чаты</button><button onclick="tab(this,'Друзья')">♧<br>Друзья</button><button onclick="tab(this,'Профиль')">◌<br>Профиль</button></nav>
+</div>
+<div id="chatView">
+<div class="back" onclick="goHome()">‹ Назад</div>
+<header style="padding:8px 0 15px"><div><div class="logo" id="chatName">Чат</div><div class="sub">демо-переписка</div></div></header>
+<div id="messages"></div>
+<div class="compose"><input id="msgInput" placeholder="Написать сообщение..." onkeydown="if(event.key==='Enter')sendMsg()"><button onclick="sendMsg()">➤</button></div>
+</div>
+<script>
+const people=[['Алиса','Привет! Как дела?','А','10:42'],['Даниил','Отправил тебе фото','Д','09:18'],['Миша','Увидимся сегодня?','М','Вчера'],['София','Хорошо, договорились!','С','Вчера'],['Тимур','Голосовое сообщение','Т','Пн']];
+let current='';
+const list=document.getElementById('chatList');
+people.forEach((p,i)=>{let el=document.createElement('div');el.className='chat';el.innerHTML=`<div class="avatar">${p[2]}</div><div class="info"><div class="name">${p[0]}</div><div class="last">${p[1]}</div></div><div class="time">${p[3]}</div>`;el.onclick=()=>openChat(p[0]);list.appendChild(el)});
+function openChat(n){current=n;document.getElementById('home').style.display='none';document.getElementById('chatView').style.display='block';document.getElementById('chatName').textContent=n;document.getElementById('messages').innerHTML='<div class="bubble">Привет! Это демонстрационный чат Ghost 👻</div><div class="bubble mine">Привет! Рад тебя видеть.</div>'}
+function goHome(){document.getElementById('chatView').style.display='none';document.getElementById('home').style.display='block'}
+function sendMsg(){let input=document.getElementById('msgInput');let v=input.value.trim();if(!v)return;let b=document.createElement('div');b.className='bubble mine';b.textContent=v;document.getElementById('messages').appendChild(b);input.value='';window.scrollTo(0,document.body.scrollHeight)}
+function tab(btn,name){document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');if(name!=='Чаты')alert(name+' — добавим в следующей версии Ghost')}
+</script>
+</body></html>
