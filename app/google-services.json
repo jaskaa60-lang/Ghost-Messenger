@@ -1,0 +1,28 @@
+{
+  "project_info": {
+    "project_number": "1012062558412",
+    "project_id": "ghost-77d7d",
+    "storage_bucket": "ghost-77d7d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1012062558412:android:010a607b638c45f89e0a69",
+        "android_client_info": {
+          "package_name": "com.ghost.messenger"
+        }
+      },
+      "api_key": [
+        {
+          "current_key": "AIzaSyAWJxU-b3Lw5f0lFmoJmI7lMc8CDqE7UgE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
